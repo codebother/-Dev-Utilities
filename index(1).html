@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dev Utilities</title><style>
+body{font-family:system-ui;margin:20px;background:#0f172a;color:#fff}textarea,input{width:100%;padding:10px;margin:8px 0}button{padding:10px 14px;margin:4px}.card{background:#1e293b;padding:16px;border-radius:10px;max-width:800px;margin:auto}
+pre{background:#111827;padding:10px;white-space:pre-wrap}
+</style></head><body><div class=card><h1>🛠 Dev Utilities</h1>
+<h3>Text Case Converter</h3><textarea id=txt rows=6 placeholder="Paste text..."></textarea>
+<button onclick="upper()">UPPER</button><button onclick="lower()">lower</button><button onclick="titleCase()">Title</button><button onclick="copy()">Copy</button>
+<h3>Password Generator</h3><input id=len type=number value=16 min=4 max=64><button onclick="pass()">Generate</button><input id=out readonly>
+<h3>Word Stats</h3><pre id=stats></pre></div>
+<script>
+const t=txt,s=stats;
+function update(){let v=t.value.trim();let w=v?v.split(/\s+/).length:0;s.textContent=`Words: ${w}\nCharacters: ${t.value.length}`;}
+t.oninput=update;update();
+upper=()=>{t.value=t.value.toUpperCase();update()}
+lower=()=>{t.value=t.value.toLowerCase();update()}
+titleCase=()=>{t.value=t.value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());update()}
+copy=()=>navigator.clipboard.writeText(t.value);
+pass=()=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*";let p="";for(let i=0;i<+len.value;i++)p+=c[Math.random()*c.length|0];out.value=p;}
+pass();
+</script></body></html>
